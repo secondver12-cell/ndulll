@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="NDULL TOOLS - Media and photo studio">
+  <title>NDULL TOOLS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app">
+    <header class="topbar glass">
+      <a class="brand" href="#">
+        <span class="brand-icon"><i data-lucide="aperture"></i></span>
+        <span>NDULL <b>TOOLS</b></span>
+      </a>
+      <button class="icon-btn" id="themeButton" aria-label="Ganti tema">
+        <i data-lucide="sun-moon"></i>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">ALL-IN-ONE MEDIA STUDIO</span>
+        <h1>Create something<br><span>beautiful.</span></h1>
+        <p>Convert, preview, and enhance your media in one place.</p>
+      </section>
+
+      <section class="banner-panel glass">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR SHOWCASE</span>
+            <h2>Video Banner</h2>
+          </div>
+          <span class="pill">MP4</span>
+        </div>
+
+        <video id="bannerVideo" class="banner-video"
+          controls playsinline hidden></video>
+
+        <div class="banner-empty" id="bannerEmpty">
+          <i data-lucide="film"></i>
+          <strong>Your video banner</strong>
+          <p>Tambahkan URL MP4 milikmu.</p>
+        </div>
+
+        <div class="banner-input">
+          <input id="bannerUrl" type="url"
+            placeholder="https://example.com/banner.mp4">
+          <button id="addBanner" class="primary-btn">Add</button>
+        </div>
+        <button id="removeBanner" class="subtle-btn" hidden>
+          Remove banner
+        </button>
+      </section>
+
+      <section class="tools-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE TOOLS</span>
+            <h2>Media Studio</h2>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card glass">
+            <div class="tool-icon pink"><i data-lucide="music-2"></i></div>
+            <h3>TikTok Tools</h3>
+            <p>Preview konten TikTok melalui embed resmi.</p>
+            <button class="secondary-btn" data-tool="tiktok">
+              Open Tool <i data-lucide="arrow-up-right"></i>
+            </button>
+          </article>
+
+          <article class="tool-card glass">
+            <div class="tool-icon red"><i data-lucide="youtube"></i></div>
+            <h3>YouTube Tools</h3>
+            <p>Preview video YouTube melalui embed resmi.</p>
+            <button class="secondary-btn" data-tool="youtube">
+              Open Tool <i data-lucide="arrow-up-right"></i>
+            </button>
+          </article>
+
+          <article class="tool-card glass">
+            <div class="tool-icon blue"><i data-lucide="image"></i></div>
+            <h3>HD Photo</h3>
+            <p>Perbesar dan pertajam foto milikmu.</p>
+            <button class="secondary-btn" data-tool="photo">
+              Open Tool <i data-lucide="arrow-up-right"></i>
+            </button>
+          </article>
+
+          <article class="tool-card glass">
+            <div class="tool-icon purple"><i data-lucide="layers"></i></div>
+            <h3>Before / After</h3>
+            <p>Bandingkan foto asli dan hasil edit.</p>
+            <button class="secondary-btn" data-tool="compare">
+              Open Tool <i data-lucide="arrow-up-right"></i>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace glass" id="workspace">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">WORKSPACE</span>
+            <h2 id="workspaceTitle">TikTok Tools</h2>
+          </div>
+          <span class="pill">STUDIO</span>
+        </div>
+
+        <div id="mediaPanel">
+          <label for="mediaUrl">Tempel link TikTok atau YouTube</label>
+          <div class="url-input">
+            <input id="mediaUrl" type="url"
+              placeholder="https://www.tiktok.com/...">
+            <button id="previewLink" class="primary-btn">Preview</button>
+          </div>
+          <div id="mediaPreview" class="preview-box">
+            <i data-lucide="link"></i>
+            <p>Preview akan tampil di sini.</p>
+          </div>
+          <p class="notice">
+            Gunakan konten yang kamu miliki atau punya izin untuk
+            menggunakannya. Embed tetap mengikuti aturan platform.
+          </p>
+        </div>
+
+        <div id="photoPanel" hidden>
+          <label for="photoFile">Pilih foto dari perangkat</label>
+          <input id="photoFile" type="file" accept="image/*">
+
+          <div class="photo-actions">
+            <label for="scaleSelect">Resolusi hasil</label>
+            <select id="scaleSelect">
+              <option value="1">1x — Original</option>
+              <option value="2" selected>2x — HD</option>
+              <option value="3">3x — Ultra</option>
+            </select>
+            <button id="enhancePhoto" class="primary-btn">
+              <i data-lucide="sparkles"></i> Enhance Photo
+            </button>
+            <button id="downloadPhoto" class="secondary-btn" disabled>
+              <i data-lucide="download"></i> Save Photo
+            </button>
+          </div>
+
+          <div class="compare-stage" id="compareStage">
+            <div class="compare-placeholder">
+              <i data-lucide="image"></i>
+              <p>Upload foto untuk mulai.</p>
+            </div>
+            <img id="beforeImage" alt="Before" hidden>
+            <div class="after-layer" id="afterLayer">
+              <img id="afterImage" alt="After" hidden>
+            </div>
+            <div class="compare-line" id="compareLine"></div>
+          </div>
+
+          <div class="compare-control">
+            <label for="compareSlider">Before / After</label>
+            <input id="compareSlider" type="range"
+              min="0" max="100" value="50">
+            <div class="compare-labels">
+              <span>BEFORE</span><span>AFTER</span>
+            </div>
+          </div>
+          <p class="notice">
+            Pemrosesan dilakukan di browser. Hasil bergantung pada
+            kualitas foto asli dan bukan rekonstruksi detail AI.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>NDULL TOOLS © 2026</span>
+      <span>Liquid Glass Experience</span>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav glass">
+    <a href="#" class="selected"><i data-lucide="house"></i><small>Home</small></a>
+    <a href="#workspace" data-tool="tiktok"><i data-lucide="video"></i><small>Media</small></a>
+    <a href="#workspace" data-tool="photo"><i data-lucide="image"></i><small>Photo</small></a>
+    <a href="#workspace" data-tool="compare"><i data-lucide="layers"></i><small>Compare</small></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
